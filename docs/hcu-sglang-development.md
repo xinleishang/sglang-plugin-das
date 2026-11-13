@@ -2231,3 +2231,10 @@ GenerationBatchResult 有此可选字段。插件在读取时处理缺省，保�
 Berlin、Tokyo、LANTERN-8306、12，均为 stop。请求后健康检查 HTTP 200。
 官方仓库与验证副本的 10,592 个 tracked 文件哈希一致。此结果覆盖本次短问答；
 原始 JSON 和服务日志在验证目录 logs/nmz107/attempt-8。两项修复均位于 plugin。
+
+## DeepSeek V4.1 多模态 padding（2026-11-13）
+
+插件的 padding 入口改用官方 SGLang 的多模态 token padding 类，避免依赖
+v0.5.22 的多模态数据对象没有提供的 `padding_sequence` 方法。回归用例
+`tests/runtime/test_dsv41_mm_padding.py` 覆盖多图不同填充值、闭区间边界、
+原始 token 不被修改及空输入；此用例不覆盖整模型 warmup。
